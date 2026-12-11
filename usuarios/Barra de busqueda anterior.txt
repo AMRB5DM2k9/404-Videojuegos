@@ -1,0 +1,106 @@
+Menu:
+<?php
+		// Verificamos qué tabla está abierta según la variable $accion
+		$nombreTabla = "";
+
+		if ($accion == "verlistaUsuarios") /*Dar nombre a las tablas dependiendo de la accion*/
+			{
+ 		   $nombreTabla = "Usuarios";
+		    } 
+		elseif ($accion == "verlistaAlumno") 
+			{
+ 		   $nombreTabla = "Alumnos";
+		    }
+		elseif ($accion == "verlistaDesarrolladores")
+			 {
+ 		   $nombreTabla = "Desarrolladores";
+		     }
+		elseif ($accion == "verlistaCarrito_compras")
+			 {
+  		  $nombreTabla = "Carrito de Compras";
+	    	 } 
+		elseif ($accion == "verlistaMetodosPago") 
+			{
+  		  $nombreTabla = "Métodos de Pago";
+		    }
+	?>
+
+	<div id="buscador">
+   	 <?php if ($nombreTabla != "") { ?>
+   	     <p>Buscando en: <b><?= $nombreTabla ?></b></p>
+   	     <input type="text" id="cajaBuscar" onkeyup="buscarEnTabla()" placeholder="Escribe para buscar en <?= $nombreTabla ?>..."> 
+   	 <?php } else { ?>
+   	     <p>Selecciona una lista del menú para usar el buscador</p>
+   	     <input type="text" id="cajaBuscar" placeholder="Buscador inactivo..." disabled> <!--Es el texto gris de ejemplo que se ve adentro de la cajita antes de que empieces a escribir*/ /*onkeyup  es una ccion directa para que cada vez que el usuario presione y suelte una tecla ejecuta la función buscarEnTabla()-->
+   	 <?php } ?>
+	</div>
+
+Pie de pagina: 
+<script>
+function buscarEnTabla() {
+    // 1. Obtenemos lo que escribió el usuario en minúsculas
+    var texto = document.getElementById("cajaBuscar").value.toLowerCase();
+    var tabla = document.getElementById("miTabla");
+
+    // Si en la página actual no hay tabla, no hacemos nada
+    if (!tabla) {
+        return;
+    }
+
+    // 2. Obtenemos todas las filas <tr> de la tabla
+    var filas = tabla.getElementsByTagName("tr");
+
+    // 3. Recorremos las filas (empezamos en 1 para no ocultar los encabezados <th>)
+    for (var Filas = 1; Filas < filas.length; Filas++) {
+        var celdas = filas[Filas].getElementsByTagName("td");
+        var coincide = false;
+
+        // Revisamos las columnas de datos (restamos 2 para ignorar ELIMINAR y MODIFICAR)
+        for (var columnas = 0; columnas < celdas.length - 2; columnas++) {
+            var contenido = celdas[columnas].textContent.toLowerCase();
+
+            if (contenido.indexOf(texto) > -1) {
+                coincide = true;
+            }
+        }
+
+        // 4. Mostramos/marcamos u ocultamos la fila según el resultado
+        if (texto == "") {
+            filas[Filas].style.display = "";      // Muestra la fila normal
+            filas[Filas].className = "";          // Quita el marcado amarillo
+        } else if (coincide == true) {
+            filas[Filas].style.display = "";      // Muestra la fila encontrada
+            filas[Filas].className = "marcado";   // Le pone el color amarillo
+        } else {
+            filas[Filas].style.display = "none";  // Oculta la fila que no coincide
+            filas[Filas].className = "";
+        }
+    }
+}
+</script>
+
+diseno de la barra en tabla.css:
+/* Caja de la barra buscadora */
+#buscador {
+  width: 60%; /*anchi*/
+  margin: 20px auto; /*margen*/
+  padding: 15px; /*borde interno/relleno*/
+  background-color: #ffffff; /*color de atras*/
+  border: 3px solid #7708f7;/*color de las lineas*/
+  border-radius: 10px;/*redondea esquinas*/
+  text-align: center;/*alineacion de las palabras horizontalmente*/
+}
+
+#cajaBuscar {
+  width: 70%;
+  padding: 8px;
+  font-size: 20px;
+  border: 2px solid #0647fa;
+  border-radius: 5px;
+}
+
+/* Color para marcar la fila encontrada en la tabla */
+table tr.marcado {
+  background-color: #ffeb3b;
+  font-weight: bold;
+}
