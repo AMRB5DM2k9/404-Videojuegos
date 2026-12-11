@@ -1,0 +1,74 @@
+/* Estilos generales para el catalogo de juegos */
+
+
+
+/* Tabla principal */
+table {
+     gap: 70px;
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #252c3b;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+thead {
+    background-color: #0f172a;
+}
+
+th {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+    border-bottom: 2px solid #334155;
+    white-space: nowrap;
+}
+
+td {
+    padding: 13px 16px;
+    border-bottom: 1px solid #0362e7;
+    font-size: 0.95rem;
+    color: #2c08be;
+}
+
+
+
+
+
+/* Botones de ordenamiento en el encabezado de Precio */
+th a {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 7px;
+    background-color: #090909;
+    color: #08cd43;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    
+}
+
+
+
+
+/* Etiquetas y precio */
+.precio {
+    font-weight: 700;
+    color: #b70a41;
+}
+
+/* Responsivo para pantallas pequenas */
+@media (max-width: 768px) {
+    .contenedor-juegos {
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}

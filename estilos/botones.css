@@ -1,0 +1,31 @@
+
+#Eliminarboton  {
+ display: inline-block;       /* sirve para ajustar las cosillas correctamente */
+ text-align: center; /* Centra el botón */
+  margin: 60px 0;     /* Espacio arriba y abajo  */
+  padding: 30px 40px;          /* Espacio interno */
+  background-color: #a3990a;             
+  font-size: 30px;
+  font-weight: bold;
+  text-decoration: none;       /* Quita el subrayados y tal */
+  border: 2px solid #a471c2;   
+  border-radius: 15px;         
+  cursor: pointer;            
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, color 0.35s ease;
+}
+#DivEliminar  {
+text-align: center; /* Centra el botón horizontalmente */
+  margin: 20px 0;     /* Espacio arriba y abajo para que respire */
+}
+#Eliminarboton  a{
+ color: #ffffff;   
+}
+#Eliminarboton:hover{
+ background-color: #219150;
+ color: #ffff;
+  transform: scale(1.5);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+
+/*/////////////////////////////////////////////////////////////////*/

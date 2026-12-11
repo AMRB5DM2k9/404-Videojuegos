@@ -1,0 +1,47 @@
+@keyframes girarDisco {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Contenedor que reserva el espacio arriba de la tabla */
+.contenedor-disco {
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+/* Disco grande (siempre visible en reposo) */
+.disco-grande {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 6px solid #222;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    
+    opacity: 1;
+    transform: scale(0.95);
+    transition: transform 0.25s ease;
+}
+
+/* Clase que se activa con el hover */
+.disco-grande.activo {
+    transform: scale(1);
+    animation: girarDisco 4s linear infinite;
+}
+
+/* Estilo de las filas de la tabla */
+.fila-licencia {
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.fila-licencia:hover {
+    background-color: #f0f0f0;
+}

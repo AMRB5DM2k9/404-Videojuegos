@@ -1,0 +1,231 @@
+
+@keyframes deslizarAbajo{
+    0% {
+		opacity: 0;
+		transform: translateY(-15px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes deslizarDerecha{
+	from{
+		transform: translateX(0);
+	}
+	to{
+		transform: translateX(14px);
+	}
+}
+
+
+
+#header {
+	width: 100%;
+	height: 150px;
+	background-color: coral;
+}
+#datosAlumnos {
+	width: 400px;
+	height: 30px;
+	margin: 5px 15px 0 0;
+	font-size: 15px;
+	text-align: right;
+	float: right;
+}
+#logo img {
+	width: 100px;
+	height: 100px;
+	margin: 10px 15px;
+	float: left;
+}
+#menu {
+	user-select: none;
+	margin: 0;
+	display: flex;
+  	justify-content: center;
+	position: relative;
+	z-index: 999;
+}
+#menu ul {
+	list-style: none;
+	position: relative;
+	float: left;
+	margin: 0;
+	padding: 0;
+	background-color: #a3990a;
+	font-weight: 700;
+	border-radius: 20px;
+	gap: 20px;
+	border: 2px solid #bb0101; /* marco de 1 línea */
+	border-radius: 15px;
+}
+#menu ul a {
+	display: block;
+	text-decoration: none;
+	font-family: 'sofiapro-light', sans-serif;
+	font-size: 1em;
+	padding: 0 10px;
+	color: #fcfcfc;
+}
+#menu ul li {
+	display: inline-block;
+    transition: transform 0.3s ease, color 0.3s ease;
+
+	position: relative;
+	float: left;
+	margin: 0;
+	padding: 20px 15px;
+	color: white;
+	font-size: 1.5em;
+	cursor: pointer;
+	
+}
+#menu ul li:hover > ul{
+	display: flex;
+	flex-direction: column;
+	gap: 8px; /* Separación entre cada botón */
+}
+#menu ul li.current-menu-item {
+	background: #333;
+}
+#menu ul li:hover {
+	background: #27AE60;
+	transform: translateY(8px);
+	color: #000000;
+	border-radius: 17px;
+}
+#menu ul li a:hover {
+
+	color: #b82626;
+	
+}
+#menu ul ul {
+	display: none;
+	position: absolute;
+	top: 100%;
+	left: 0;
+	background: transparent;
+	border: transparent;
+	padding: 8px 0 0 0;
+	z-index: 1000;
+	flex-direction: column;
+	gap: 20px;
+	border-radius: 12px;
+}
+#menu ul ul:hover {
+	transition: opacity 0.3s ease;
+	opacity:0.95;
+}
+
+
+#menu ul ul li {
+	float: none;
+	width: 220px;
+	padding: 0;
+	opacity: 0;
+	animation: deslizarAbajo 0.35s ease forwards;
+}
+#menu ul ul li:nth-child(1) { animation-delay: 0.05s; }
+#menu ul ul li:nth-child(2) { animation-delay: 0.12s; }
+#menu ul ul li:nth-child(3) { animation-delay: 0.19s; } /* RETRASOS PARA DARLE ESTILO JEJE */
+#menu ul ul li:nth-child(4) { animation-delay: 0.26s; }
+#menu ul ul li:nth-child(5) { animation-delay: 0.33s; }
+#menu ul ul li:hover{
+	transition: opacity 0.3s ease;
+	opacity: 1;
+	background: transparent;
+}
+#menu ul ul a {
+	display: inline-block;
+	line-height: 120%;
+	padding: 14px 15px;
+	font-size: 0.65em;
+	color: hsl(0, 0%, 23%);
+	background-color: rgb(92, 183, 92);
+	border: 2px solid #c0291e;
+	border-radius: 15px;
+	transform: scale(1);
+	transition: background 0.3s ease, color 0.3s ease, border-radius 0.3s ease;
+}
+#menu ul ul a:hover {
+	background: #27AE60;
+	color: #eeeeee;
+	animation: deslizarDerecha 0.3s ease forwards;
+	border-radius: 20px;
+}
+#menu ul ul ul {
+	top: 0;
+	left: 100%;
+	padding: 0 0 0 8px;
+}
+#menu ul li:hover > ul {
+	display: block;
+}
+
+/* Barra de búsqueda compacta en una sola línea */
+#formBuscador {
+    width: auto;
+    max-width: 750px;
+    padding: 8px 15px;
+    margin: 5px auto 12px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 2px solid #a471c2;
+    border-radius: 15px;
+}
+
+#formBuscador select,
+#formBuscador input[type="text"] {
+    width: auto;
+    flex: 1;
+    height: 36px;
+    margin: 0;
+    transform: none;
+}
+
+#formBuscador input[type="submit"] {
+    width: auto;
+    height: 36px;
+    line-height: 32px;
+    padding: 0 20px;
+    margin: 0;
+    font-size: 1em;
+}
+
+/* Apila las dos filas del menú pegadas y con prioridad correcta */
+.zona-menus {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.zona-menus #menu:first-child {
+    z-index: 1005; /* Sus submenús despliegan por encima de la 2da fila */
+}
+
+.zona-menus #menu:last-child {
+    z-index: 1000;
+}
+
+.fila-buscador {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 5px auto 12px auto;
+}
+
+.img-izquierda-buscador {
+    height: 90px;
+    width: auto;
+}
+
+.fila-buscador #formBuscador {
+    margin: 0;
+}

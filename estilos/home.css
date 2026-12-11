@@ -1,0 +1,42 @@
+@font-face {
+    font-family: "Oswald-VariableFont_wght.ttf";
+    src: url("../fonts/Oswald-VariableFont_wght.ttf"); /* Cambia esto por el nombre exacto de tu archivo */
+    font-weight: normal;
+    font-style: normal;
+}
+
+#picInicio {
+    display: flex;           /* Pone la imagen y el grupo de textos lado a lado */
+    align-items: center;     /* Centra verticalmente la foto con los textos */
+    gap: 70px;               /* Espacio entre la imagen y los párrafos */
+    max-width: 1390px;        /* Ancho máximo para que no se estire demasiado */
+    margin: 70px auto;          /* Centra todo el bloque en la página */
+    padding: 20px;
+  }
+  
+  .inicio {
+    width: 700px;            /* Ajusta el tamaño de tu imagen */
+    height: auto;
+    flex-shrink: 0;          /* Evita que la imagen se aplaste si hay mucho texto */
+  }
+  
+  .textos-inicio {
+    display: flex;
+    flex-direction: column;  /* Apila parrafo1 arriba y parrafo2 abajo */
+    gap: 35px;               /* Separación vertical entre parrafo1 y parrafo2 */
+  }
+  
+  .parrafo1, .parrafo2 {
+    margin: 0;   
+    padding: 3%;  
+    color: rgb(162, 162, 162); 
+    border-radius: 10%;
+    border: 5px;
+    background-color: rgb(27, 28, 111);         /* Quita márgenes por defecto del navegador */
+    line-height: 1.6;        /* Mejora la lectura */
+    width: 550px;
+    font-size: 30px;
+    font-family: Oswald-VariableFont_wght.ttf;
+  }
+  
+  

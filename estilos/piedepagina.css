@@ -1,0 +1,98 @@
+/* Contenedor principal del pie de página */
+/* El cuadro principal del pie de página */
+.footer-tienda {
+  background-color: #181824;
+  color: #e0e0e0;
+  border-top: 3px solid #550981;
+  margin-top: 50px;
+  font-family: Arial, sans-serif;
+}
+
+/* Distribución en 3 columnas */
+.footer-contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+/* Títulos */
+.footer-titulo {
+  color: #21ce4c;
+  font-size: 22px;
+  margin: 0 0 12px 0;
+  letter-spacing: 0.5px;
+}
+
+.footer-subtitulo {
+  color: #ffffff;
+  font-size: 17px;
+  margin: 0 0 15px 0;
+  border-left: 3px solid #a471c2;
+  padding-left: 10px;
+}
+
+/* Textos y lista de contacto */
+.footer-texto {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #b5b5c3;
+  margin: 0;
+}
+
+.footer-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-lista li {
+  font-size: 14px;
+  color: #b5b5c3;
+  margin-bottom: 10px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+
+/* Botones de Redes Sociales */
+.footer-redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.red-social {
+  display: inline-block;
+  padding: 8px 14px;
+  background-color: #252536;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  border: 2px solid #a471c2;
+  border-radius: 12px;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.red-social:hover {
+  background-color: #21ce4c;
+  color: #181824;
+  border-color: #21ce4c;
+  transform: scale(1.16);
+}
+
+/* Barra inferior de Copyright */
+.footer-inferior {
+  background-color: #11111a;
+  text-align: center;
+  padding: 15px 20px;
+  border-top: 1px solid #2b2b3d;
+}
+
+.footer-inferior p {
+  margin: 0;
+  font-size: 13px;
+  color: #88889c;
+}

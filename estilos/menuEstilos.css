@@ -1,0 +1,49 @@
+/*este es un archivo para agregar estilo y tipografia*/
+@font-face{
+	font-family:"Aladin-Regular";
+  	  /*la ruta debe escribirse completamente igual (mayusculas y todo)*/
+	  /*el ../ indica salir de la carpeta para entrar a otra*/
+	src:url("../fonts/Aladin-Regular.ttf");
+	font-weight:normal; /*grosor de la letra/ negrita*/
+	font-style:normal;
+}
+
+@font-face{
+	font-family:"BlackOpsOne-Regular.ttf";
+  	  /*la ruta debe escribirse completamente igual (mayusculas y todo)*/
+	  /*el ../ indica salir de la carpeta para entrar a otra*/
+	src:url("../BlackOpsOne-Regular.ttf");
+	font-weight:normal; /*grosor de la letra/ negrita*/
+	font-style:normal;
+}
+
+body{
+	background-color:#90918f;
+}
+
+
+h1{
+	
+	font-family:"BlackOpsOne-Regular.ttf";
+	color:#afa014;
+	font-size:50px;/*para escojer el tamaño de la letra*/
+}
+
+
+h2{
+	font-family:"Aladin-Regular";
+	color: #f824b9;
+	font-size:35px;
+}
+
+
+p{
+	font-family:"Aladin-Regular";
+	color: #5092b3;
+	padding:5px;/*Margen interior*/
+	margin:50px;/*Margen exterior*/
+	text-align:center;/*alineacion del texto*/
+	font-size:20px;
+	
+}
+

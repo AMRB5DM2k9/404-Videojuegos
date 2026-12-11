@@ -1,0 +1,59 @@
+.tarjeta-gerente {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 20px auto;
+  color: #ffffff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+
+
+.foto-gerente {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  align-items: center;
+  border: 3px solid #21ce4c;
+  transition: transform 0.3s ease;
+}
+
+
+
+.foto-gerente.vacante {
+  border-color: #88889c;
+  filter: grayscale(100%);
+  opacity: 0.7;
+}
+
+.info-gerente h3 {
+  margin: 5px 0 0 0;
+  font-size: 20px;
+  color: #000000;
+}
+
+.etiqueta-puesto {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 10px;
+  text-transform: uppercase;
+}
+
+.etiqueta-puesto.activo {
+  background-color: #21ce4c;
+  color: #181824;
+}
+
+.etiqueta-puesto.disponible {
+  background-color: #a471c2;
+  color: #ffffff;
+  animation: parpadeoSuave 1.8s infinite;
+}
+
+@keyframes parpadeoSuave {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
